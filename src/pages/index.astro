@@ -42,24 +42,6 @@ const jsonLd = {
 			url: site,
 			publisher: { '@id': `${site}#organization` },
 		},
-		{
-			'@type': 'Event',
-			name: 'Is C++ Turing Complete?',
-			description:
-				'A 60-minute talk given by Michael Daum at Core C++ 2026: six computational worlds inside C++ go on trial, from runtime code and templates to constant evaluation, CTAD, the preprocessor, and a contracts machine.',
-			startDate: '2026-10-21',
-			endDate: '2026-10-21',
-			eventStatus: 'https://schema.org/EventScheduled',
-			eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-			location: {
-				'@type': 'Place',
-				name: 'Tel Aviv Cinematheque',
-				address: { '@type': 'PostalAddress', addressLocality: 'Tel Aviv', addressCountry: 'IL' },
-			},
-			superEvent: { '@type': 'Event', name: 'Core C++ 2026', url: 'https://corecpp.org/' },
-			performer: { '@id': `${site}#michael-daum` },
-			organizer: { '@type': 'Organization', name: 'Core C++', url: 'https://corecpp.org/' },
-		},
 	],
 };
 ---
@@ -77,23 +59,6 @@ const jsonLd = {
 			<p><i>Useful software for difficult problems.</i></p>
 
 			<hr />
-
-			<section class="talk-callout" aria-labelledby="talk-title">
-				<p><b>PRESENTED AT CORE C++ 2026</b></p>
-				<h2 id="talk-title">Is C++ Turing Complete?</h2>
-				<p><b>October 21, 2026 · Tel Aviv · 60 minutes</b></p>
-				<p>
-					Six different computational worlds inside C++ went on trial—from ordinary
-					runtime code and templates to constant evaluation, CTAD, the preprocessor,
-					and an intentionally strange contracts machine. The main path stayed playful;
-					the complete proofs and their limits sat underneath.
-				</p>
-				<p>
-					<a href="https://github.com/CoreCppIL/conf/blob/main/2026/Mike%20Daum%20-%20Is%20C%2B%2B%20Turing%20Complete.pdf"
-						>Slides (PDF)</a
-					>, published by Core C++.
-				</p>
-			</section>
 
 			<h2>New: AirTime for iPhone</h2>
 			<p>
