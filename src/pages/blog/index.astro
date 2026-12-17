@@ -1,0 +1,46 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Blog | Michael Daum, Coobeeyon Development"
+			description="Essays by Michael Daum on C++, software and the institutions around them."
+		/>
+		<link rel="alternate" type="application/rss+xml" title="Coobeeyon Development blog" href="/rss.xml" />
+	</head>
+	<body>
+		<Header />
+
+		<main>
+			<h1>Blog</h1>
+
+			<hr />
+
+			<ul>
+				{
+					posts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+							{' — '}
+							<FormattedDate date={post.data.pubDate} />
+							<br />
+							{post.data.description}
+						</li>
+					))
+				}
+			</ul>
+		</main>
+
+		<Footer />
+	</body>
+</html>
